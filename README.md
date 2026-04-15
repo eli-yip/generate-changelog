@@ -66,8 +66,12 @@ For maximum reliability, add a forced evaluation hook to your `.claude/settings.
   "hooks": {
     "UserPromptSubmit": [
       {
-        "type": "command",
-        "command": "echo 'Check loaded skills and apply any that are relevant to the current request.'"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Check loaded skills and apply any that are relevant to the current request.'"
+          }
+        ]
       }
     ]
   }
