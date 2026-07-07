@@ -18,32 +18,32 @@ echo "========================================================="
 # Check: File starts with "# Changelog"
 if ! head -1 "$CHANGELOG" | grep -q "^# Changelog"; then
     echo "FAIL: File must start with '# Changelog'"
-    ((ERRORS++))
+    ((++ERRORS))
 fi
 
 # Check: Keep a Changelog reference
 if ! grep -q "Keep a Changelog" "$CHANGELOG"; then
     echo "FAIL: Missing reference to Keep a Changelog"
-    ((ERRORS++))
+    ((++ERRORS))
 fi
 
 # Check: Semantic Versioning reference
 if ! grep -q "Semantic Versioning" "$CHANGELOG"; then
     echo "FAIL: Missing reference to Semantic Versioning"
-    ((ERRORS++))
+    ((++ERRORS))
 fi
 
 # Check: Unreleased section exists
 if ! grep -q "## \[Unreleased\]" "$CHANGELOG"; then
     echo "FAIL: Missing [Unreleased] section"
-    ((ERRORS++))
+    ((++ERRORS))
 fi
 
 # Check: Unreleased is the first version section
-FIRST_SECTION=$(grep -n "^## \[" "$CHANGELOG" | head -1)
+FIRST_SECTION=$(grep -n "^## \[" "$CHANGELOG" | head -1 || true)
 if [[ "$FIRST_SECTION" != *"[Unreleased]"* ]]; then
     echo "FAIL: [Unreleased] must be the first version section"
-    ((ERRORS++))
+    ((++ERRORS))
 fi
 
 # Check: Date format is ISO 8601 (YYYY-MM-DD)
@@ -51,7 +51,7 @@ BAD_DATES=$(grep -E "^## \[.+\] - " "$CHANGELOG" | grep -vE "^## \[.+\] - [0-9]{
 if [[ -n "$BAD_DATES" ]]; then
     echo "FAIL: Non-ISO 8601 date format found:"
     echo "$BAD_DATES"
-    ((ERRORS++))
+    ((++ERRORS))
 fi
 
 # Check: Only valid categories are used
@@ -60,7 +60,7 @@ INVALID_CATEGORIES=$(grep -E "^### " "$CHANGELOG" | grep -vE "^### ($VALID_CATEG
 if [[ -n "$INVALID_CATEGORIES" ]]; then
     echo "FAIL: Invalid categories found:"
     echo "$INVALID_CATEGORIES"
-    ((ERRORS++))
+    ((++ERRORS))
 fi
 
 # Check: Versions are in reverse chronological order
@@ -69,7 +69,7 @@ if [[ -n "$DATES" ]]; then
     SORTED_DATES=$(echo "$DATES" | sort -r)
     if [[ "$DATES" != "$SORTED_DATES" ]]; then
         echo "FAIL: Versions are not in reverse chronological order"
-        ((ERRORS++))
+        ((++ERRORS))
     fi
 fi
 
